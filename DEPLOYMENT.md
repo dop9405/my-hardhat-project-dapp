@@ -18,7 +18,13 @@
 | Vercel URL | 확인된 배포 없음 |
 | Supabase | [`survey-plaza`](https://supabase.com/dashboard/project/ruwmejvcauqjyranrelv), 서울. 마이그레이션 `20261203054320` 적용 및 실제 프로젝트 타입 생성 완료. 앱의 원격 설문 표 조회와 표지 버킷 설정 확인. 원격 업로드·삽입은 아직 미실행. |
 | 대상 체인 | Sepolia (`11155111`) |
-| Sepolia SurveyFactory 주소/거래 해시 | 미배포. RPC 및 배포 지갑 설정 필요. |
+| Sepolia SurveyFactory | [배포 주소 `0x638e211dA6f89A552CCa4fD9c2e0487ac13920b9`](https://sepolia.etherscan.io/address/0x638e211dA6f89A552CCa4fD9c2e0487ac13920b9) |
+| Sepolia 배포 거래 | [거래 `0x5060bb3c1086b5cde4af2bea6f926b6a8263ab6c7ca49a5a0e7ab0e2aaaeeccd`](https://sepolia.etherscan.io/tx/0x5060bb3c1086b5cde4af2bea6f926b6a8263ab6c7ca49a5a0e7ab0e2aaaeeccd), 블록 `12261458`. 성공 영수증·컨트랙트 코드·Factory 읽기 호출을 검증했습니다. |
+| 미리보기 | 실제 Sepolia Factory의 설문 목록과 실제 Supabase 설문 표를 함께 읽는 것을 확인했습니다. Sepolia 테스트 설문은 생성하지 않았습니다. |
+
+### 현재 Sepolia 배포로 앱 설정하기
+
+이미 배포된 Factory를 사용하므로 새 배포나 개인키가 필요하지 않습니다. `CHAIN_ID=11155111`, `SURVEY_FACTORY_ADDRESS=0x638e211dA6f89A552CCa4fD9c2e0487ac13920b9`를 사용하고, `CHAIN_RPC_URL`에는 확인한 [PublicNode의 Sepolia RPC](https://ethereum-sepolia-rpc.publicnode.com) 또는 본인의 Sepolia RPC를 입력하세요. Supabase 서버 변수는 [Vercel 제출 안내](README.md#vercel-제출)를 참고하세요.
 
 ### 실제 로컬 배포 영수증
 

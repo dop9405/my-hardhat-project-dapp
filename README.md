@@ -49,6 +49,10 @@ npm run dev
 
 ## Vercel 제출
 
-Vercel에서 이 GitHub 저장소의 제출 브랜치를 가져오고 Vite 설정을 사용합니다. `vercel.json`은 설문 상세·결과 주소로 직접 접속해도 앱을 열도록 설정합니다. Vercel 설정에 `CHAIN_ID`, `SEPOLIA_RPC_URL`(또는 `CHAIN_RPC_URL`), `SURVEY_FACTORY_ADDRESS`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`를 추가합니다. `SEPOLIA_PRIVATE_KEY`는 추가하지 마세요.
+Vercel에서 이 GitHub 저장소의 제출 브랜치 `feat/survey-final`을 가져오고 Vite 설정을 사용합니다. `vercel.json`은 설문 상세·결과 주소로 직접 접속해도 앱을 열도록 설정합니다. Vercel의 환경 변수에 [확인된 Sepolia 배포 값](DEPLOYMENT.md#현재-sepolia-배포로-앱-설정하기)과 아래 Supabase 값을 추가합니다.
+
+- `SUPABASE_URL`: `https://ruwmejvcauqjyranrelv.supabase.co`.
+- `SUPABASE_SERVICE_ROLE_KEY`: Supabase `survey-plaza`의 **Settings → API Keys → Secret keys**에 있는 서버 전용 키. 채팅·소스·공개 환경 변수에 넣지 않습니다.
+- `SEPOLIA_PRIVATE_KEY`와 `SUPABASE_ACCESS_TOKEN`은 Vercel에 추가하지 마세요.
 
 배포 성공 후 실제 생성된 URL만 제출합니다. 해당 사이트의 `/api/surveys?config=1`에서 체인 이름·ID와 Factory 주소, Supabase 설문 표 조회 성공 여부를 확인할 수 있습니다. 실제 Storage/insert 확인은 표지가 포함된 테스트 설문을 한 번 생성해 별도로 합니다.
