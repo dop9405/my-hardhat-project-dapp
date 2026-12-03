@@ -3,14 +3,23 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "engines": { "node": "22.x || 24.x" },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite --host 0.0.0.0",
+    "build": "npm run typecheck && vite build",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "test": "hardhat test",
+    "test:app": "hardhat compile && node --import tsx --test test-app/*.test.ts",
+    "deploy:factory": "node --env-file-if-exists=.env node_modules/hardhat/dist/src/cli.js run scripts/deploy-survey-factory.ts --network sepolia",
+    "db:generate": "drizzle-kit generate",
+    "db:types": "node --env-file-if-exists=.env scripts/generate-supabase-types.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@electric-sql/pglite": "^0.4.6",
     "@nomicfoundation/hardhat-ethers": "^4.0.15",
     "@nomicfoundation/hardhat-ignition": "^3.1.8",
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.7",
@@ -18,11 +27,26 @@
     "@types/chai-as-promised": "^8.0.2",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "chai": "^6.2.2",
+    "drizzle-kit": "^0.31.11",
     "ethers": "^6.17.0",
     "forge-std": "github:foundry-rs/forge-std#v1.16.2",
     "hardhat": "^3.16.0",
     "mocha": "^11.8.0",
-    "typescript": "~6.0.3"
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.19",
+    "@supabase/supabase-js": "^2.120.0",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
   }
 }

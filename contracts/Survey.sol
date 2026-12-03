@@ -46,6 +46,10 @@ contract Survey {
         require(!hasAnswered[msg.sender], "Already answered");
         require(_answers.length == questions.length, "Answer count mismatch");
 
+        for (uint256 i = 0; i < _answers.length; i++) {
+            require(_answers[i] < questions[i].options.length, "Invalid option index");
+        }
+
         hasAnswered[msg.sender] = true;
         answers.push(Answer({respondent: msg.sender, answers: _answers}));
         payable(msg.sender).transfer(rewardAmount);

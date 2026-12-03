@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext",
+    "moduleResolution": "Bundler", "jsx": "react-jsx", "types": ["vite/client", "node"],
+    "strict": true, "skipLibCheck": true, "verbatimModuleSyntax": true, "noEmit": true
+  },
+  "include": ["src", "shared", "server", "api", "db", "vite.config.ts", "drizzle.config.ts"]
+}
