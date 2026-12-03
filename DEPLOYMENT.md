@@ -15,7 +15,7 @@
 | 앱 통합 테스트 | 3개 통과: 입력 검증, 마이그레이션·권한, 실제 로컬 체인에서 생성·서명·업로드·재시도·응답 집계 |
 | 브라우저 검사 | 로컬 테스트 지갑으로 생성, 업로드, 저장 실패 후 새로고침·재시도, 목록, 응답·결과 및 새로고침 확인 |
 | GitHub | `feat/survey-final` 푸시 완료. 구현 커밋 [`ce285e5`](https://github.com/dop9405/my-hardhat-project-dapp/commit/ce285e5), 제출 [PR #1](https://github.com/dop9405/my-hardhat-project-dapp/pull/1). |
-| Vercel URL | 확인된 배포 없음 |
+| Vercel URL | [dop9405.vercel.app](https://dop9405.vercel.app). 첫 배포에서 홈 문서는 열리지만 설문 함수가 시작되지 않는 500 오류를 확인했습니다. 수정한 Vercel 빌드 산출물은 로컬에서 실제 Sepolia·Supabase 연결과 설문 목록 응답을 검증했으며 공개 재배포 확인 전입니다. |
 | Supabase | [`survey-plaza`](https://supabase.com/dashboard/project/ruwmejvcauqjyranrelv), 서울. 마이그레이션 `20261203054320` 적용 및 실제 프로젝트 타입 생성 완료. 앱의 원격 설문 표 조회와 표지 버킷 설정 확인. 원격 업로드·삽입은 아직 미실행. |
 | 대상 체인 | Sepolia (`11155111`) |
 | Sepolia SurveyFactory | [배포 주소 `0x638e211dA6f89A552CCa4fD9c2e0487ac13920b9`](https://sepolia.etherscan.io/address/0x638e211dA6f89A552CCa4fD9c2e0487ac13920b9) |

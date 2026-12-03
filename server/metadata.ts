@@ -1,13 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
-import type { Database } from '../db/supabase.types';
-import { HttpError } from './chain';
+import type { Database } from '../db/supabase.types.js';
+import { HttpError } from './chain.js';
 
 export const COVER_BUCKET = 'survey-covers';
 type Insert = Database['public']['Tables']['surveys']['Insert'];
 
 export function createMetadata(env: NodeJS.ProcessEnv) {
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return null;
-  const client = createClient<Database>(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+  const url = env.SUPABASE_URL?.trim();
+  const key = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !key || !/^https?:$/.test(URL.parse(url)?.protocol ?? '')) return null;
+  const client = createClient<Database>(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const bucket = client.storage.from(COVER_BUCKET);
 
   async function read(chain: number, factory: string, addresses?: string[]) {
