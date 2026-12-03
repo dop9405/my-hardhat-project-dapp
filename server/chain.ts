@@ -1,6 +1,6 @@
 import { Contract, FetchRequest, Interface, JsonRpcProvider } from 'ethers';
-import { ADDR_RE, FACTORY_ABI, SURVEY_ABI } from '../shared/surveys';
-import type { ChainInfo, Question, Summary, SurveyDetail } from '../shared/surveys';
+import { ADDR_RE, FACTORY_ABI, SURVEY_ABI } from '../shared/surveys.js';
+import type { ChainInfo, Question, Summary, SurveyDetail } from '../shared/surveys.js';
 
 const factoryInterface = new Interface(FACTORY_ABI);
 

@@ -1,4 +1,5 @@
-import { createApi } from '../server/app';
+import { getRequestListener } from '@hono/node-server';
+import { createApi } from '../server/app.js';
 
 const app = createApi(process.env);
-export default { fetch: (request: Request) => app.fetch(request) };
+export default getRequestListener(app.fetch);

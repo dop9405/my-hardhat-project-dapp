@@ -2,10 +2,10 @@ import { createHash } from 'node:crypto';
 import { verifyMessage } from 'ethers';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
-import { ADDR_RE, HASH_RE, PAGE_SIZE, MAX_FILE, attachmentMessage, imageFrom } from '../shared/surveys';
-import type { SurveyList } from '../shared/surveys';
-import { createChain, HttpError } from './chain';
-import { createMetadata } from './metadata';
+import { ADDR_RE, HASH_RE, PAGE_SIZE, MAX_FILE, attachmentMessage, imageFrom } from '../shared/surveys.js';
+import type { SurveyList } from '../shared/surveys.js';
+import { createChain, HttpError } from './chain.js';
+import { createMetadata } from './metadata.js';
 
 export function createApi(env: NodeJS.ProcessEnv) {
   const app = new Hono();
