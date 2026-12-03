@@ -14,7 +14,7 @@
 | 기존 Hardhat 테스트 | 17개 통과 (Solidity 3개, Mocha 14개) |
 | 앱 통합 테스트 | 3개 통과: 입력 검증, 마이그레이션·권한, 실제 로컬 체인에서 생성·서명·업로드·재시도·응답 집계 |
 | 브라우저 검사 | 로컬 테스트 지갑으로 생성, 업로드, 저장 실패 후 새로고침·재시도, 목록, 응답·결과 및 새로고침 확인 |
-| GitHub | 제출용 로컬 브랜치 `feat/survey-final`; 원격 푸시 전 |
+| GitHub | `feat/survey-final` 푸시 완료. 구현 커밋 [`ce285e5`](https://github.com/dop9405/my-hardhat-project-dapp/commit/ce285e5), 제출 [PR #1](https://github.com/dop9405/my-hardhat-project-dapp/pull/1). |
 | Vercel URL | 확인된 배포 없음 |
 | Supabase | 실제 프로젝트 미연결. 마이그레이션은 로컬에서 검증했으며 Storage·REST는 테스트 대역. 원격 적용과 프로젝트 타입 생성은 미실행. |
 | 대상 체인 | Sepolia (`11155111`) |
