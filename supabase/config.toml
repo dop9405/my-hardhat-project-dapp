@@ -1,0 +1,10 @@
+project_id = "survey-plaza"
+
+[api]
+enabled = true
+
+[db.migrations]
+enabled = true
+
+[storage]
+enabled = true

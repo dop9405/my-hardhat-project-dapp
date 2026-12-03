@@ -20,6 +20,10 @@
 .env
 .env.*
 !.env.example
+.vercel/
+/.wrangler/
+/supabase/.temp/
+/supabase/.branches/
 
 # Hardhat coverage reports
 /coverage

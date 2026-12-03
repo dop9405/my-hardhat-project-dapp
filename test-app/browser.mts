@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createServer } from 'vite';
+import { startFixture, png } from './fixture';
+
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
+const fixture = await startFixture();
+Object.assign(process.env, fixture.env);
+const vite = await createServer({ server: { host: '127.0.0.1', port: 4174, strictPort: true, hmr: false, watch: null } });
+await vite.listen();
+const browser = await chromium.launch({ args: ['--no-sandbox'] });
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(15_000);
+  const errors: string[] = [];
+  page.on('pageerror', (error: Error) => errors.push(error.message));
+  await page.exposeFunction('testWalletRpc', ({ method, params = [] }: { method: string; params?: unknown[] }) => {
+    if (method === 'eth_requestAccounts') return fixture.provider.send('eth_accounts', []);
+    if (method === 'personal_sign') return fixture.provider.send('eth_sign', [params[1], params[0]]);
+    return fixture.provider.send(method, params);
+  });
+  await page.addInitScript(() => {
+    const w = window as Window & { ethereum?: unknown; testWalletRpc?: unknown };
+    w.ethereum = { request: w.testWalletRpc };
+  });
+  await page.goto('http://127.0.0.1:4174');
+  await page.getByText('아직 등록된 설문이 없어요.').waitFor();
+  await page.getByRole('link', { name: '설문 만들기' }).first().click();
+  const form = page.locator('form').first();
+  const publish = form.getByRole('button', { name: '지갑으로 설문 만들기' });
+  await publish.click();
+  assert.equal(await form.locator('input[name=title]').evaluate((input: HTMLInputElement) => input.validity.valueMissing), true);
+  await form.getByLabel('제목').fill('주말 모임 설문');
+  await form.getByLabel('설명').fill('북클럽 모임 계획을 모아요.');
+  await form.getByLabel('목표 인원').fill('1');
+  await form.getByLabel('보상 풀 (ETH)').fill('0.001');
+  await form.getByLabel('질문 *', { exact: true }).fill('어떤 주제로 모일까요?');
+  await form.getByLabel('선택지').fill('책 읽기\n운동하기');
+  await form.getByRole('button', { name: '질문 추가' }).click();
+  await form.getByRole('button', { name: '질문 2 삭제' }).click();
+  const cover = { name: 'cover.png', mimeType: 'image/png', buffer: png };
+  await form.getByLabel('표지 이미지').setInputFiles(cover);
+  fixture.state.failInsert = true;
+  await publish.click();
+  await page.getByRole('alert').filter({ hasText: '설문을 저장하지 못했어요' }).waitFor();
+  assert.equal((await fixture.database.query('SELECT address FROM surveys')).rows.length, 0);
+  fixture.state.failInsert = false;
+  await page.reload();
+  await page.waitForFunction(() => /^0x[\da-f]{64}$/i.test(document.querySelector<HTMLInputElement>('input[name=hash]')?.value ?? ''));
+  const recovery = page.locator('details form');
+  await recovery.getByLabel('표지 이미지').setInputFiles(cover);
+  await recovery.getByRole('button', { name: '저장 다시 시도' }).click();
+  await page.getByRole('heading', { name: '주말 모임 설문' }).waitFor();
+  assert.equal((await fixture.database.query('SELECT address FROM surveys')).rows.length, 1);
+  assert.equal(fixture.state.uploads, 1);
+  await page.getByRole('link', { name: /전체 설문/ }).last().click();
+  await page.getByRole('link', { name: '주말 모임 설문', exact: true }).click();
+  await page.getByRole('radio', { name: '책 읽기' }).check();
+  await page.getByRole('button', { name: '지갑으로 응답 제출' }).click();
+  await page.waitForURL(/\/results$/);
+  await page.getByText('1표 (100%)').waitFor();
+  await page.reload();
+  await page.getByText('1표 (100%)').waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  assert.deepEqual(errors, []);
+  console.log('PASS: form, image, retry after reload, list, response and results; one saved row and object.');
+} finally { await browser.close(); await vite.close(); await fixture.close(); }
