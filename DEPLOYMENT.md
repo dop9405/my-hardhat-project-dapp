@@ -16,7 +16,7 @@
 | 브라우저 검사 | 로컬 테스트 지갑으로 생성, 업로드, 저장 실패 후 새로고침·재시도, 목록, 응답·결과 및 새로고침 확인 |
 | GitHub | `feat/survey-final` 푸시 완료. 구현 커밋 [`ce285e5`](https://github.com/dop9405/my-hardhat-project-dapp/commit/ce285e5), 제출 [PR #1](https://github.com/dop9405/my-hardhat-project-dapp/pull/1). |
 | Vercel URL | 확인된 배포 없음 |
-| Supabase | 실제 프로젝트 미연결. 마이그레이션은 로컬에서 검증했으며 Storage·REST는 테스트 대역. 원격 적용과 프로젝트 타입 생성은 미실행. |
+| Supabase | [`survey-plaza`](https://supabase.com/dashboard/project/ruwmejvcauqjyranrelv), 서울. 마이그레이션 `20261203054320` 적용 및 실제 프로젝트 타입 생성 완료. 앱의 원격 설문 표 조회와 표지 버킷 설정 확인. 원격 업로드·삽입은 아직 미실행. |
 | 대상 체인 | Sepolia (`11155111`) |
 | Sepolia SurveyFactory 주소/거래 해시 | 미배포. RPC 및 배포 지갑 설정 필요. |
 
